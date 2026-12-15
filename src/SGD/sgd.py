@@ -1,5 +1,33 @@
 import math
 
+
+class Neuron:
+	def __init__(self, input_val, weight_val):
+		self.input = input_val
+		self.weight = weight_val
+	def sigmoid(z):
+		if z < -709:
+			return 0.0
+		if z > 709:
+			return 1.0
+		return 1/(1 + math.exp(-z))
+	def Run_network(inputs, weights, biases):
+		hidden_weight_indices = {
+        		[0, 5, 10, 15], #neuron 4
+        		[1, 6, 11, 16], #neuron 5
+        		[2, 7, 12, 17], #neuron 6
+        		[3, 7, 13, 18], #neuron 7
+        		[4, 9, 14, 19]  #neuron 8
+		}
+
+		output_weight_indices = {
+        		[20, 23, 26, 29, 32], #neuron 9
+        		[21, 24, 27, 30, 33], #neuron 10
+        		[22, 25, 28, 31, 34]  #neuron 11
+		}
+
+
+
 input = [5.1, 3.8, 1.6, 0.2]
 
 bias = {
