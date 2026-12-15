@@ -1,5 +1,6 @@
 import math
-
+import json
+import numpy as np
 input = [5.1, 3.8, 1.6, 0.2]
 '''
 bias = {
@@ -37,8 +38,20 @@ weight = [
          -2.75999, -12.3828, 0.114309,
          4.90098, -10.149, -8.4269
 ]
+#Json 檔案
+data = {
+	"bias": bias,
+	"weight": weight
+}
+
+with open("model_params.json", "w", encoding = "utf-8") as f:
+	json.dump(data, f, indent = 4)
+
+#存成Numpy檔案
+np.savez("model_params.npz", bias = bias, weight = weight)
 
 
+#===========================================================
 class Neuron:
 	def __init__(self, input_val, weight_val):
 		self.input = input_val
