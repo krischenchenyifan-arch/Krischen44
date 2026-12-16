@@ -94,4 +94,17 @@ class Neuron:
 			print(f"Neuron{neuron_id} output is {final_value}")
 		
 		return final_output
-print(Neuron.Run_network(input, weight, bias))
+#print(Neuron.Run_network(input, weight, bias))
+
+#=========================
+#output data save to file
+
+final_output = Neuron.Run_network(input, weight, bias)
+print("Forward Propagation final output:", final_output)
+result_data = {
+	"input": input,
+	"final_output": final_output
+}
+
+with open("final_output.json", "w", encoding = "utf-8") as f:
+	json.dump(result_data, f, indent = 4)
