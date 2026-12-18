@@ -52,54 +52,58 @@ np.savez("model_params.npz", bias = bias, weight = weight)
 
 
 #===========================================================
-class Neuron:
-	def __init__(self, input_val, weight_val):
-		self.input = input_val
-		self.weight = weight_val
-	def sigmoid(z):
-		if z < -709:
-			return 0.0
-		if z > 709:
-			return 1.0
-		return 1/(1 + math.exp(-z))
-	def Run_network(inputs, weights, biases):
-		hidden_weight_indices = [
-        		[0, 5, 10, 15], #neuron 4
-        		[1, 6, 11, 16], #neuron 5
-        		[2, 7, 12, 17], #neuron 6
-        		[3, 8, 13, 18], #neuron 7
-        		[4, 9, 14, 19]  #neuron 8
-		]
+class Network:
+	class Layer:
+		class Neuron:
+			def __init__(self, input_val, weight_val):
+				self.input = input_val
+				self.weight = weight_val
+			def sigmoid(z):
+				if z < -709:
+					return 0.0
+				if z > 709:
+					return 1.0
+				return 1/(1 + math.exp(-z))
 
-		output_weight_indices = [
-        		[20, 23, 26, 29, 32], #neuron 9
-        		[21, 24, 27, 30, 33], #neuron 10
-        		[22, 25, 28, 31, 34]  #neuron 11
-		]
-		hidden_output = []
-		for idx, indices in enumerate(hidden_weight_indices):
-			neuron_id = idx + 4
-			z = sum(inputs[i] * weights[w_idx] for i, w_idx in enumerate(indices)) + biases[neuron_id]
-			final_value = Neuron.sigmoid(z)
-			hidden_output.append(final_value)
-			print(f"Neuron{neuron_id} output is {final_value}")
+			#def activate(self, ):
+			def Run_network(inputs, weights, biases):
+				hidden_weight_indices = [
+        				[0, 5, 10, 15], #neuron 4
+        				[1, 6, 11, 16], #neuron 5
+        				[2, 7, 12, 17], #neuron 6
+        				[3, 8, 13, 18], #neuron 7
+        				[4, 9, 14, 19]  #neuron 8
+				]
+
+				output_weight_indices = [
+        				[20, 23, 26, 29, 32], #neuron 9
+        				[21, 24, 27, 30, 33], #neuron 10
+        				[22, 25, 28, 31, 34]  #neuron 11
+				]
+				hidden_output = []
+				for idx, indices in enumerate(hidden_weight_indices):
+					neuron_id = idx + 4
+					z = sum(inputs[i] * weights[w_idx] for i, w_idx in enumerate(indices)) + biases[neuron_id]
+					final_value = Network.Layer.Neuron.sigmoid(z)
+					hidden_output.append(final_value)
+					print(f"Neuron{neuron_id} output is {final_value}")
 		
 
-		final_output = []
-		for idx, indices in enumerate(output_weight_indices):
-			neuron_id = idx + 9
-			z = sum(hidden_output[i] * weights[w_idx] for i, w_idx in enumerate(indices)) + biases[neuron_id]
-			final_value = Neuron.sigmoid(z)
-			final_output.append(final_value)
-			print(f"Neuron{neuron_id} output is {final_value}")
+				final_output = []
+				for idx, indices in enumerate(output_weight_indices):
+					neuron_id = idx + 9
+					z = sum(hidden_output[i] * weights[w_idx] for i, w_idx in enumerate(indices)) + biases[neuron_id]
+					final_value = Network.Layer.Neuron.sigmoid(z)
+					final_output.append(final_value)
+					print(f"Neuron{neuron_id} output is {final_value}")
 		
-		return final_output
+				return final_output
 #print(Neuron.Run_network(input, weight, bias))
 
 #=========================
 #output data save to file
 
-final_output = Neuron.Run_network(input, weight, bias)
+final_output = Network.Layer.Neuron.Run_network(input, weight, bias)
 print("Forward Propagation final output:", final_output)
 result_data = {
 	"input": input,
