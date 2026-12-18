@@ -1,6 +1,7 @@
 import math
 import json
 import numpy as np
+import pandas as pd
 input = [5.1, 3.8, 1.6, 0.2]
 '''
 bias = {
@@ -50,8 +51,31 @@ with open("model_params.json", "w", encoding = "utf-8") as f:
 #存成Numpy檔案
 np.savez("model_params.npz", bias = bias, weight = weight)
 
+#===========================================================
+#Load iris_lazy.data
+#df = pd.read_csv('iris_lazy.data', header = None)
+def load_data(filepath = 'iris_lazy.data'):
+	inputs = []
+	targets = []
+	#df = pd.read_csv('iris_lazy.data', header = None)
+	df = pd.read_csv(filepath, header = None)
+	for row in df.values.tolist():
+		features = row[:4]
+		label = int(row[4])
+
+		if (label == 0):
+			expected = [1.0, 0.0, 0.0]
+		elif (label == 1):
+			expected = [0.0, 1.0, 0.0]
+		else:
+			expected = [0.0, 0.0, 1.0]
+		inputs.append(features)
+		targets.append(expected)
+	return inputs, targets
+
 
 #===========================================================
+#class neural network
 class Network:
 	class Layer:
 		class Neuron:
@@ -87,7 +111,7 @@ class Network:
 					final_value = Network.Layer.Neuron.sigmoid(z)
 					hidden_output.append(final_value)
 					print(f"Neuron{neuron_id} output is {final_value}")
-		
+
 
 				final_output = []
 				for idx, indices in enumerate(output_weight_indices):
@@ -96,7 +120,7 @@ class Network:
 					final_value = Network.Layer.Neuron.sigmoid(z)
 					final_output.append(final_value)
 					print(f"Neuron{neuron_id} output is {final_value}")
-		
+
 				return final_output
 #print(Neuron.Run_network(input, weight, bias))
 
